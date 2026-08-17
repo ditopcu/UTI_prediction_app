@@ -176,11 +176,22 @@ def file_md5(path: str) -> str:
         return hashlib.md5(handle.read()).hexdigest()
 
 
+def _md5_with_lf_endings(path: str) -> str:
+    """The file's hash as it would be with Unix line endings."""
+    with open(path, "rb") as handle:
+        return hashlib.md5(handle.read().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def artefacts_verified() -> tuple[bool, dict]:
     """Check the vendored model and preprocessor against the released lineage.
 
     Returns (ok, detail). The caller disables scoring when this is False rather
     than showing numbers that cannot be traced to the published model.
+
+    A mismatch on a text file is far more often a checkout that rewrote its line
+    endings than a genuinely altered file, so that case is identified by name.
+    `.gitattributes` is meant to prevent it; the diagnosis is here for the paths
+    that bypass Git, such as a downloaded archive or a hand-copied file.
     """
     detail = {}
     ok = True
@@ -192,12 +203,22 @@ def artefacts_verified() -> tuple[bool, dict]:
             detail[name] = {"status": "missing", "expected": expected, "found": None}
             ok = False
             continue
+
         found = file_md5(path)
-        matches = found == expected
-        detail[name] = {
-            "status": "ok" if matches else "mismatch",
-            "expected": expected,
-            "found": found,
-        }
-        ok = ok and matches
+        if found == expected:
+            detail[name] = {"status": "ok", "expected": expected, "found": found}
+            continue
+
+        entry = {"status": "mismatch", "expected": expected, "found": found}
+        if _md5_with_lf_endings(path) == expected:
+            entry["status"] = "mismatch: line endings"
+            entry["hint"] = (
+                "The contents are correct but the file was checked out with "
+                "Windows line endings. Restore it with the repository's "
+                ".gitattributes in place, for example: "
+                "git rm --cached -r . && git reset --hard"
+            )
+        detail[name] = entry
+        ok = False
+
     return ok, detail

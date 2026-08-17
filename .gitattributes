@@ -1,0 +1,20 @@
+# Normalise line endings for ordinary source files.
+* text=auto
+
+# ── Files that are verified by md5 at runtime ───────────────────────────
+# These must arrive byte for byte identical to the released artefacts on every
+# platform. Without these rules a checkout under core.autocrlf=true rewrites
+# lis_preprocess.py with CRLF endings, its hash stops matching the one recorded
+# in config.py, and the application disables scoring on an otherwise correct
+# clone. The blob in the repository is already LF; `-text` is what stops Git
+# translating it on the way out.
+lis_preprocess.py -text
+models/scaler_params.json -text
+
+# Marked explicitly rather than left to Git's binary detection: this is the
+# model itself, and a heuristic is not a good enough guarantee for it.
+models/model_optuna.cbm binary
+
+# The example cohort carries Spanish text with accented characters; keeping it
+# byte-stable keeps the file reproducible against the builder that wrote it.
+data/demo_cohort.csv -text

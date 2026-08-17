@@ -46,6 +46,34 @@ def test_released_artefacts_are_intact():
     assert ok, detail
 
 
+def test_hashed_text_file_has_unix_line_endings():
+    """The preprocessor's hash is taken over its bytes, so a checkout that
+    rewrote its line endings silently disables scoring on an otherwise correct
+    clone. `.gitattributes` marks the file `-text` to prevent that; this asserts
+    the result, because the failure is invisible until the integrity gate trips.
+    """
+    with open(config.PREPROCESS_PATH, "rb") as handle:
+        assert b"\r\n" not in handle.read()
+
+
+def test_a_line_ending_mismatch_is_diagnosed_rather_than_left_bare(tmp_path,
+                                                                  monkeypatch):
+    """A wrong hash caused by line endings must say so. Reporting only 'mismatch'
+    sends the reader looking for a tampered model instead of a checkout setting.
+    """
+    with open(config.PREPROCESS_PATH, "rb") as handle:
+        crlf = handle.read().replace(b"\n", b"\r\n")
+
+    decoy = tmp_path / "lis_preprocess.py"
+    decoy.write_bytes(crlf)
+    monkeypatch.setattr(config, "PREPROCESS_PATH", str(decoy))
+
+    ok, detail = config.artefacts_verified()
+    assert not ok
+    assert detail["preprocessor"]["status"] == "mismatch: line endings"
+    assert "hint" in detail["preprocessor"]
+
+
 def test_scaler_parameters_match_the_released_file():
     """The preprocessor carries its own copy of the scaler; it must agree with
     the released scaler_params.json rather than quietly diverge from it."""

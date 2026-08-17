@@ -94,21 +94,15 @@ st.title(tr("app_title"))
 st.caption(tr("app_subtitle"))
 
 # ── Artefact integrity ──────────────────────────────────────────────────
+# Checked before anything can be scored. The rest of the sidebar is built
+# further down, once the form defaults exist, so that the example-case selector
+# can sit directly under the language control.
 integrity_ok, integrity_detail = config.artefacts_verified()
 
-with st.sidebar:
-    st.divider()
-    if integrity_ok:
-        st.success(tr("integrity_ok"))
-    else:
-        st.error(tr("integrity_failed_title"))
-    st.caption(f"model md5 `{integrity_detail['model']['found'] or '-'}`")
-    st.divider()
-    st.markdown(f"[{tr('method_source')}]({config.SOURCE_REPO_URL})")
-    st.markdown(f"[Zenodo]({config.ZENODO_CONCEPT_DOI})")
-    st.caption(f"v{config.APP_VERSION}")
-
 if not integrity_ok:
+    with st.sidebar:
+        st.divider()
+        st.error(tr("integrity_failed_title"))
     st.error(f"**{tr('integrity_failed_title')}** — {tr('integrity_failed_body')}")
     st.json(integrity_detail)
     st.stop()
@@ -180,6 +174,54 @@ def select_input(field: str, label: str, options: list, labels: dict) -> str:
     )
 
 
+# ── Sidebar: example cases ──────────────────────────────────────────────
+# Deliberately in the sidebar rather than in the tab: picking a case is how most
+# visitors will start, and from here it stays reachable while the form is being
+# read. Placing it before the tabs also means the input widgets do not exist yet
+# when Load writes to session state, which is the only point at which Streamlit
+# permits writing to a widget-bound key.
+demo = cohort_module.load_demo_cohort()
+
+with st.sidebar:
+    st.divider()
+    st.markdown(f"**{tr('demo_heading')}**")
+
+    if demo is None:
+        st.caption(tr("demo_missing"))
+    else:
+        labels = cohort_module.case_labels(demo)
+        chosen = st.selectbox(
+            tr("demo_select"),
+            options=[None] + list(labels),
+            format_func=lambda cid: tr("demo_none") if cid is None else labels[cid],
+            key="demo_choice",
+        )
+        if chosen is not None:
+            case = demo[demo["case_id"] == chosen].iloc[0]
+            if st.button(tr("demo_load"), use_container_width=True, key="demo_load_button"):
+                loaded = cohort_module.case_to_patient(case)
+                loaded["EDAD"] = float(loaded["EDAD"])
+                for field, value in loaded.items():
+                    st.session_state[f"in_{field}"] = value
+                # The stored culture belongs to this exact request. Keeping a
+                # copy lets the result panel withdraw the outcome as soon as a
+                # field is edited, instead of attributing a real culture to
+                # values the user has since changed.
+                st.session_state["demo_patient"] = dict(loaded, EDAD=int(loaded["EDAD"]))
+                st.session_state["demo_outcome"] = int(case["culture_positive"])
+                st.session_state["show_result"] = True
+                st.rerun()
+            st.caption(tr("demo_age_note"))
+
+with st.sidebar:
+    st.divider()
+    st.success(tr("integrity_ok"))
+    st.caption(f"model md5 `{integrity_detail['model']['found']}`")
+    st.markdown(f"[{tr('method_source')}]({config.SOURCE_REPO_URL})")
+    st.markdown(f"[Zenodo]({config.ZENODO_CONCEPT_DOI})")
+    st.caption(f"v{config.APP_VERSION}")
+
+
 tab_calculator, tab_method, tab_batch = st.tabs(
     [tr("tab_calculator"), tr("tab_method"), tr("tab_batch")]
 )
@@ -198,41 +240,6 @@ with tab_calculator:
             st.session_state[f"in_{field}"] = value
         st.session_state.pop("demo_outcome", None)
         st.session_state.pop("demo_patient", None)
-
-    demo = cohort_module.load_demo_cohort()
-
-    with st.expander(tr("demo_heading"), expanded=False):
-        if demo is None:
-            st.info(tr("demo_missing"))
-        else:
-            labels = cohort_module.case_labels(demo)
-            chosen = st.selectbox(
-                tr("demo_select"),
-                options=[None] + list(labels),
-                format_func=lambda cid: tr("demo_none") if cid is None else labels[cid],
-                key="demo_choice",
-            )
-            if chosen is not None:
-                case = demo[demo["case_id"] == chosen].iloc[0]
-                if st.button(tr("demo_load"), key="demo_load_button"):
-                    patient = cohort_module.case_to_patient(case)
-                    patient["EDAD"] = float(patient["EDAD"])
-                    for field, value in patient.items():
-                        st.session_state[f"in_{field}"] = value
-                    # The stored culture result belongs to this exact request.
-                    # Keeping a copy lets the result panel withdraw the outcome
-                    # as soon as any field is edited, instead of attributing a
-                    # real culture to values the user has since changed.
-                    st.session_state["demo_patient"] = dict(patient, EDAD=int(patient["EDAD"]))
-                    st.session_state["demo_outcome"] = int(case["culture_positive"])
-                    st.session_state["show_result"] = True
-                    st.rerun()
-                st.caption(tr("demo_age_note"))
-                st.plotly_chart(
-                    plotting.band_strip(float(case["reference_probability"])),
-                    use_container_width=True,
-                    key="band_strip",
-                )
 
     left, right = st.columns([1.05, 1])
 

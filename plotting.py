@@ -16,7 +16,6 @@ import plotly.graph_objects as go
 
 RUBY = "#C0392B"
 STEEL = "#5D6D7E"
-PALE = "#BDC3C7"
 EMERALD = "#27AE60"
 INK = "#1A1A1A"
 
@@ -104,33 +103,3 @@ def shap_bars(
     return figure
 
 
-def band_strip(reference: float | None = None) -> go.Figure:
-    """A thin strip showing where a probability falls across the six bands.
-
-    Used on the example-case selector so that the spread of the shipped cases is
-    visible without quoting any performance figure.
-    """
-    edges = [0.0, 0.10, 0.30, 0.50, 0.70, 0.90, 1.0]
-    figure = go.Figure()
-    for low, high in zip(edges[:-1], edges[1:]):
-        figure.add_shape(
-            type="rect", x0=low, x1=high, y0=0, y1=1,
-            fillcolor=PALE if low < 0.50 else "#F3D6D2",
-            line_width=0, layer="below",
-        )
-    if reference is not None:
-        figure.add_shape(
-            type="line", x0=reference, x1=reference, y0=-0.15, y1=1.15,
-            line=dict(color=RUBY, width=3),
-        )
-    figure.update_layout(
-        height=64,
-        margin=dict(l=10, r=10, t=6, b=24),
-        paper_bgcolor="white",
-        plot_bgcolor="white",
-        showlegend=False,
-        xaxis=dict(range=[0, 1], tickvals=edges, tickformat=".2f",
-                   showgrid=False, zeroline=False, color=INK),
-        yaxis=dict(range=[0, 1], visible=False),
-    )
-    return figure

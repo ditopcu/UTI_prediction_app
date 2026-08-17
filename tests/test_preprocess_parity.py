@@ -154,6 +154,29 @@ def test_ages_inside_one_band_encode_identically(age_a, age_b):
     assert left == right
 
 
+@pytest.mark.parametrize("band", config.AGE_BANDS)
+def test_representative_age_falls_inside_its_own_band(band):
+    """The example cases store a band and the application rebuilds an age from
+    it. If that age fell outside the band the published case would no longer be
+    the case that was scored."""
+    age = config.representative_age(band)
+    if band == ">=90":
+        assert age >= 90
+    else:
+        low, high = (int(part) for part in band.split("-"))
+        assert low <= age <= high
+    assert age >= 18
+
+
+@pytest.mark.parametrize("band", config.AGE_BANDS)
+def test_representative_age_reproduces_the_band_indicator(band):
+    """Only the 28-37 band is visible to the model, so the rebuilt age must set
+    that indicator for exactly that band and for no other."""
+    encoded = preprocess(request_with(EDAD=config.representative_age(band)))
+    expected = 1 if band == "28-37" else 0
+    assert encoded.iloc[0]["EDAD_CATEGORICA_28-37"] == expected
+
+
 def test_the_28_37_band_boundary_does_change_the_encoding():
     left = preprocess(request_with(EDAD=27)).iloc[0].tolist()
     right = preprocess(request_with(EDAD=28)).iloc[0].tolist()

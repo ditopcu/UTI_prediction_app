@@ -107,6 +107,29 @@ NUMERIC_FIELDS = {
 # live service refuses.
 EQUIPMENT_ERROR_RBO = 99999.0
 
+# ── Age bands ───────────────────────────────────────────────────────────
+# The example cases publish the 10-year band instead of the exact age. These are
+# the bands of the encoded training data, reproduced verbatim: `>=90` overlaps
+# `88-97` in the original encoding and is left uncorrected, because the model was
+# trained on exactly these indicators.
+#
+# Both the cohort builder and the application convert a band back to a whole age
+# through `representative_age`, so the two can never drift apart. The conversion
+# is lossless as far as the model is concerned: age reaches it only as the
+# `EDAD_CATEGORICA_28-37` indicator, which every age in a band shares.
+AGE_BANDS = ["18-27", "28-37", "38-47", "48-57", "58-67", "68-77",
+             "78-87", "88-97", ">=90"]
+
+
+def representative_age(band: str) -> int:
+    """A whole age inside the band."""
+    band = str(band).strip()
+    if band == ">=90":
+        return 92
+    low, high = band.split("-")
+    return (int(low) + int(high)) // 2
+
+
 # ── Bulk scoring limits ─────────────────────────────────────────────────
 # Deliberately small. The page accepts clinical measurements, so the less it
 # holds and the shorter it holds it, the better.

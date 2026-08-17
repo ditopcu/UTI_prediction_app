@@ -6,9 +6,11 @@ works and the selector simply reports that no examples are bundled. That keeps
 the application deployable without the clinical data being present.
 
 Ages are stored as the 10-year band the model itself uses, never as an exact
-age. `representative_age` turns a band back into a whole number so the case can
-be fed through the ordinary preprocessor; because the model only distinguishes
-the 28-37 band, any age inside a band yields an identical feature vector.
+age. `config.representative_age` turns a band back into a whole number so the
+case can be fed through the ordinary preprocessor; because the model only
+distinguishes the 28-37 band, any age inside a band yields an identical feature
+vector. The builder in `tools/` uses the same function, so a case is always
+reconstructed exactly as it was written.
 """
 
 from __future__ import annotations
@@ -20,17 +22,6 @@ import pandas as pd
 import streamlit as st
 
 import config
-
-BASE_AGE_BAND = "18-27"
-
-
-def representative_age(band: str) -> int:
-    """A whole age inside the band."""
-    band = str(band).strip()
-    if band == ">=90":
-        return 92
-    low, high = band.split("-")
-    return (int(low) + int(high)) // 2
 
 
 @st.cache_data(show_spinner=False)
@@ -55,7 +46,7 @@ def load_demo_meta() -> dict | None:
 def case_to_patient(case: pd.Series) -> dict:
     """Turn a stored example case into the input dict the preprocessor takes."""
     return {
-        "EDAD": representative_age(case["EDAD_BAND"]),
+        "EDAD": config.representative_age(case["EDAD_BAND"]),
         "SEXO": str(case["SEXO"]).strip(),
         "DENST": float(case["DENST"]),
         "HEMATT": str(case["HEMATT"]).strip(),

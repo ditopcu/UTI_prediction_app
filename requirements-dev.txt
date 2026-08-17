@@ -1,0 +1,10 @@
+# Development and provenance dependencies, not needed to run the application.
+-r requirements.txt
+
+# tools/build_demo_cohort.py reproduces the study's train/test/hold-out split.
+scikit-learn>=1.4.0
+
+# Reading the restricted source workbooks.
+openpyxl>=3.1.0
+
+pytest>=8.0.0

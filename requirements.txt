@@ -1,0 +1,23 @@
+# UTI risk calculator - runtime dependencies
+# Install: pip install -r requirements.txt
+
+# ── Interface ──
+# streamlit is pinned rather than floated. The layout depends on Streamlit's own
+# DOM (block-container padding, the page header's positioning, the :has() rule
+# that pins the regulatory notice), and a minor release has previously changed
+# how those render. 1.55.0 is the version this interface is checked against.
+streamlit==1.55.0
+
+# ── Scoring ──
+# catboost is the load-bearing pin: it both loads the released model file and
+# produces the SHAP values shown on the page. The model was serialised by this
+# major version.
+catboost==1.2.10
+pandas>=2.0.0
+numpy>=1.24.0
+
+# ── Visualisation ──
+plotly>=5.18.0
+
+# ── Reading uploaded workbooks ──
+openpyxl>=3.1.0

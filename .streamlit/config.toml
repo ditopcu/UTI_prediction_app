@@ -1,0 +1,18 @@
+# A light theme is forced regardless of the visitor's OS or browser setting.
+# The page's inline styling uses fixed light-assuming colours (#1A1A1A text on
+# #FFF4E5 and #F5F7F9 panels); under a dark theme those become unreadable rather
+# than merely different, and the regulatory notice is the first casualty.
+[theme]
+base = "light"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F5"
+textColor = "#1A1A1A"
+
+# No usage telemetry: the page accepts clinical measurements.
+[browser]
+gatherUsageStats = false
+
+[server]
+# Uploads are capped in the application as well; this is the transport-level
+# backstop so an oversized file is refused before it is buffered.
+maxUploadSize = 5

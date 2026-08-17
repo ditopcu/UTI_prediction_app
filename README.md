@@ -142,4 +142,6 @@ Streamlit Community Cloud, from this repository, with `app.py` as the entry poin
 
 ## Licence
 
-To be confirmed. The model and the training code are MIT-licensed in the upstream repository.
+MIT, matching the upstream repository. The bundled model file arrives under that licence already,
+so a different one here would only put the two in conflict. The licence covers the code and the
+bundled model; the example cohort is released for demonstration alongside it.

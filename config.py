@@ -107,6 +107,13 @@ NUMERIC_FIELDS = {
 # live service refuses.
 EQUIPMENT_ERROR_RBO = 99999.0
 
+# The same figure means something different for the bacteria count: there it is
+# the analyser's upper reporting limit, so the value is censored rather than
+# invalid. Such requests are scored, not refused, exactly as the live service
+# scores them and as the training data recorded them. The two must not be
+# conflated, which is why they are separate constants.
+BACTERIA_CEILING = 99999.0
+
 # ── Age bands ───────────────────────────────────────────────────────────
 # The example cases publish the 10-year band instead of the exact age. These are
 # the bands of the encoded training data, reproduced verbatim: `>=90` overlaps

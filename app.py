@@ -320,9 +320,8 @@ with tab_calculator:
                 label = tr("culture_positive") if outcome == 1 else tr("culture_negative")
                 st.caption(f"{tr('demo_outcome')}: **{label}**")
 
-            ceiling = inference.probability_ceiling_note(patient)
-            if ceiling:
-                st.caption(ceiling)
+            if inference.at_bacteria_ceiling(patient):
+                st.caption(tr("bacteria_ceiling"))
 
             st.markdown(f"##### {tr('lis_heading')}")
             st.caption(tr("lis_explain"))

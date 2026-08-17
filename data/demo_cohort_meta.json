@@ -1,0 +1,57 @@
+{
+  "n_cases": 50,
+  "source_partition": "hold-out (Other) partition of the 60/25/15 split, random_state=42",
+  "model_md5": "dbe582f30f279fd520dc8ab7a42cc673",
+  "bands": [
+    {
+      "label": "very low",
+      "low": 0.0,
+      "high": 0.1
+    },
+    {
+      "label": "low",
+      "low": 0.1,
+      "high": 0.3
+    },
+    {
+      "label": "borderline low",
+      "low": 0.3,
+      "high": 0.5
+    },
+    {
+      "label": "borderline high",
+      "low": 0.5,
+      "high": 0.7
+    },
+    {
+      "label": "high",
+      "low": 0.7,
+      "high": 0.9
+    },
+    {
+      "label": "very high",
+      "low": 0.9,
+      "high": 1.0
+    }
+  ],
+  "published_columns": [
+    "case_id",
+    "band",
+    "EDAD_BAND",
+    "SEXO",
+    "DENST",
+    "HEMATT",
+    "RBO",
+    "WBCO",
+    "EC",
+    "BACTS",
+    "LEUT",
+    "NITT",
+    "PROTT",
+    "BACT_INFO",
+    "culture_positive",
+    "reference_probability"
+  ],
+  "age": "10-year band only; exact age is not published",
+  "verification": "every published case was rebuilt from the raw export through the deployment preprocessor and matched the encoded model input to 1e-4"
+}

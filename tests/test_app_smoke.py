@@ -8,6 +8,8 @@ executes the real script, so a layout or session-state mistake fails here rather
 than in front of a user.
 """
 
+import os
+
 import pytest
 from streamlit.testing.v1 import AppTest
 
@@ -100,6 +102,51 @@ def test_interface_switches_to_spanish():
     assert not app.exception
     markdown = " ".join(block.value for block in app.markdown)
     assert "Uso exclusivo para investigación y demostración." in markdown
+
+
+@pytest.mark.skipif(not os.path.exists(config.DEMO_COHORT_PATH),
+                    reason="the example cohort is not bundled in this checkout")
+def test_loading_an_example_case_fills_the_form_and_reports_its_culture():
+    import cohort as cohort_module
+
+    cases = cohort_module.load_demo_cohort()
+    first = cases.iloc[0]
+
+    app = run_app()
+    app.selectbox(key="demo_choice").set_value(str(first["case_id"])).run()
+    [b for b in app.button if b.label == "Load"][0].click().run()
+    assert not app.exception
+
+    assert app.session_state["show_result"] is True
+    assert app.session_state["in_SEXO"] == first["SEXO"]
+    assert app.session_state["in_BACTS"] == pytest.approx(float(first["BACTS"]))
+
+    expected = "Positive culture" if int(first["culture_positive"]) else "Negative culture"
+    captions = " ".join(block.value for block in app.caption)
+    assert expected in captions
+
+
+@pytest.mark.skipif(not os.path.exists(config.DEMO_COHORT_PATH),
+                    reason="the example cohort is not bundled in this checkout")
+def test_editing_a_loaded_case_withdraws_its_culture_result():
+    """The stored culture belongs to the loaded request. Once a field the model
+    can see is changed, it is a different request and the outcome must go."""
+    import cohort as cohort_module
+
+    cases = cohort_module.load_demo_cohort()
+    first = cases.iloc[0]
+
+    app = run_app()
+    app.selectbox(key="demo_choice").set_value(str(first["case_id"])).run()
+    [b for b in app.button if b.label == "Load"][0].click().run()
+
+    app.number_input(key="in_BACTS").set_value(float(first["BACTS"]) + 5000.0).run()
+    [b for b in app.button if b.label == "Calculate"][0].click().run()
+    assert not app.exception
+
+    captions = " ".join(block.value for block in app.caption)
+    assert "Positive culture" not in captions
+    assert "Negative culture" not in captions
 
 
 @pytest.mark.parametrize("sex,expected", [("M", 1.0), ("H", 0.0)])

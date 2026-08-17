@@ -170,17 +170,17 @@ def same_request(reference_patient: dict | None, features: pd.DataFrame) -> bool
     )
 
 
-def probability_ceiling_note(patient: dict) -> str | None:
-    """Flag the analyser's ceiling value without asserting what it means.
+def at_bacteria_ceiling(patient: dict) -> bool:
+    """Whether the bacteria count sits at the analyser's upper reporting limit.
 
-    A bacteria count of 99999 sits at the top of the reported range for a
-    noticeable share of requests. Whether that is a saturation ceiling or an
-    error code is not documented in the sources this application was built from,
-    so it is surfaced as an observation and nothing is inferred from it.
+    99999 is a saturation ceiling, not an error code: the analyser stops
+    counting there, so the true value is censored rather than wrong. The model
+    is given the censored figure, which is also what it was trained on, and the
+    request is scored normally. It is worth saying on screen because the
+    estimate then rests on a bounded input, unlike a red-blood-cell count of
+    99999, which is an error value and is refused outright.
     """
     try:
-        if float(patient.get("BACTS", 0)) >= 99999.0:
-            return "BACTS is at the top of the analyser's reported range."
+        return float(patient.get("BACTS", 0)) >= config.BACTERIA_CEILING
     except (TypeError, ValueError):
-        return None
-    return None
+        return False

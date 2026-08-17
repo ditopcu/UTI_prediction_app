@@ -1,0 +1,51 @@
+case_id,band,EDAD_BAND,SEXO,DENST,HEMATT,RBO,WBCO,EC,BACTS,LEUT,NITT,PROTT,BACT_INFO,culture_positive,reference_probability
+DEMO-01,very low,28-37,H,1.012,20,21.1,24.2,5.6,75.6,Negativo,Negativo,Negativo,Sin información GRAM,0,0.082049
+DEMO-02,very low,78-87,H,1.03,10,12.3,6.8,9.5,145.5,Negativo,Negativo,15,Sin información GRAM,0,0.082854
+DEMO-03,very low,78-87,H,1.013,20,5.3,5.2,10.4,9.1,Negativo,Negativo,15,Sin información GRAM,0,0.064459
+DEMO-04,very low,58-67,M,1.029,Negativo,21.6,13.9,54.0,30.9,Negativo,Negativo,100,Sin información GRAM,0,0.09058
+DEMO-05,very low,78-87,H,1.016,Negativo,12.0,13.7,7.6,26.0,Negativo,Negativo,30,Sin información GRAM,1,0.089041
+DEMO-06,very low,48-57,M,1.012,50,57.5,7.7,4.9,3.4,Negativo,Negativo,Negativo,Sin información GRAM,0,0.070014
+DEMO-07,very low,68-77,H,1.031,10,79.1,16.9,26.5,89.3,Negativo,Negativo,30,Sin información GRAM,0,0.072664
+DEMO-08,very low,78-87,M,1.012,50,12.8,11.7,42.5,3.3,Negativo,Negativo,30,Sin información GRAM,0,0.044988
+DEMO-09,very low,68-77,H,1.022,10,13.7,52.4,3.7,24.0,Negativo,Negativo,100,Sin información GRAM,0,0.096306
+DEMO-10,low,28-37,M,1.007,50,39.3,85.4,9.0,547.2,500,Negativo,100,El escategrama sugiere la presencia de gram positivo.,1,0.284935
+DEMO-11,low,48-57,H,1.03,Negativo,11.9,8.6,11.4,44.1,75,Positivo,Negativo,Sin información GRAM,0,0.108048
+DEMO-12,low,58-67,M,1.027,Negativo,26.2,173.0,19.0,587.8,500,Negativo,30,El escategrama sugiere la presencia de gram positivo.,1,0.254585
+DEMO-13,low,68-77,H,1.02,Negativo,17.2,13.5,37.7,122.9,25,Positivo,15,Sin información GRAM,0,0.167383
+DEMO-14,low,88-97,M,1.01,Negativo,13.4,11.2,6.3,111.9,Negativo,Negativo,15,Sin información GRAM,0,0.133922
+DEMO-15,low,58-67,M,1.026,250,749.8,383.1,54.2,116.4,75,Negativo,100,Sin información GRAM,0,0.148962
+DEMO-16,low,78-87,H,1.01,250,374.9,33.0,6.1,126.6,25,Negativo,30,Sin información GRAM,0,0.115904
+DEMO-17,low,58-67,H,1.018,20,28.7,14.0,10.9,142.1,25,Positivo,15,El escategrama sugiere la presencia de gram positivo.,1,0.264886
+DEMO-18,low,58-67,H,1.012,10,15.5,106.6,3.7,21.7,500,Negativo,Negativo,Sin información GRAM,0,0.196746
+DEMO-19,borderline low,78-87,H,1.01,250,3016.5,155.5,19.2,1420.2,75,Negativo,100,El escategrama sugiere la presencia de gram positivo.,0,0.313936
+DEMO-20,borderline low,58-67,H,1.013,250,187.5,691.7,6.2,197.0,500,Negativo,30,Sin información GRAM,0,0.346017
+DEMO-21,borderline low,28-37,M,1.017,250,6781.0,1298.4,55.5,294.0,500,Negativo,30,El escategrama sugiere la presencia de gram negativo,1,0.472627
+DEMO-22,borderline low,78-87,H,1.015,250,4374.5,255.5,13.8,1080.7,500,Negativo,30,El escategrama sugiere la presencia de gram positivo.,1,0.435228
+DEMO-23,borderline low,28-37,M,1.03,Negativo,20.0,45.0,23.6,2552.5,75,Negativo,15,El escategrama sugiere la presencia de gram negativo,0,0.355002
+DEMO-24,borderline low,58-67,H,1.017,250,172.5,572.4,1.2,97.4,75,Negativo,100,Sin información GRAM,0,0.377135
+DEMO-25,borderline low,18-27,M,1.02,20,61.2,395.8,119.7,8623.8,500,Negativo,Negativo,El escategrama sugiere la presencia de gram positivo.,0,0.400102
+DEMO-26,borderline low,68-77,M,1.01,Negativo,94.4,1163.1,0.6,65.5,500,Negativo,15,Sin información GRAM,0,0.47429
+DEMO-27,borderline high,48-57,M,1.02,250,23496.0,5200.7,2.0,556.4,75,Negativo,30,El escategrama sugiere la presencia de gram positivo.,0,0.660563
+DEMO-28,borderline high,48-57,H,1.019,20,16.1,1181.8,0.4,91.5,500,Negativo,Negativo,Sin información GRAM,0,0.50845
+DEMO-29,borderline high,68-77,H,1.009,250,1948.7,3587.4,1.9,154.1,500,Negativo,100,El escategrama sugiere la presencia de gram negativo,1,0.598166
+DEMO-30,borderline high,88-97,H,1.013,250,1957.2,1232.7,15.8,1637.0,500,Negativo,100,El escategrama sugiere la presencia de gram positivo.,1,0.531525
+DEMO-31,borderline high,78-87,M,1.015,250,27.8,14.5,25.6,5284.9,Negativo,Negativo,30,El escategrama sugiere la presencia de gram negativo y gram positivo.,1,0.592811
+DEMO-32,borderline high,58-67,M,1.006,250,51.8,944.9,2.6,145.1,500,Negativo,Negativo,El escategrama sugiere la presencia de gram positivo.,1,0.682847
+DEMO-33,borderline high,78-87,H,1.017,250,21775.5,1302.3,6.8,981.2,75,Negativo,300,El escategrama sugiere la presencia de gram positivo.,0,0.529048
+DEMO-34,borderline high,28-37,M,1.017,250,14811.1,5854.8,11.0,1236.5,500,Negativo,100,El escategrama sugiere la presencia de gram positivo.,1,0.646043
+DEMO-35,high,78-87,M,1.014,Negativo,18.6,6.6,25.7,24029.7,Negativo,Positivo,Negativo,Sin información GRAM,1,0.741762
+DEMO-36,high,68-77,H,1.014,10,19.5,1140.3,0.7,72179.1,500,Positivo,Negativo,El escategrama sugiere la presencia de gram positivo.,1,0.895622
+DEMO-37,high,78-87,M,1.006,10,26.3,59.8,130.4,80856.5,500,Positivo,Negativo,El escategrama sugiere la presencia de gram negativo y gram positivo.,1,0.84995
+DEMO-38,high,68-77,H,1.008,50,9.0,250.3,14.2,20734.4,500,Negativo,30,El escategrama sugiere la presencia de gram negativo,1,0.889754
+DEMO-39,high,68-77,M,1.01,250,283.3,259.8,13.7,18849.4,500,Negativo,30,El escategrama sugiere la presencia de gram positivo.,0,0.7158
+DEMO-40,high,38-47,M,1.019,250,48.1,1365.3,176.2,38113.4,500,Positivo,100,El escategrama sugiere la presencia de gram negativo y gram positivo.,1,0.882094
+DEMO-41,high,58-67,M,1.005,250,873.7,40.7,2.5,6504.6,25,Negativo,30,El escategrama sugiere la presencia de gram negativo,1,0.785311
+DEMO-42,high,78-87,H,1.004,250,9.7,137.6,1.4,4326.7,500,Negativo,Negativo,El escategrama sugiere la presencia de gram negativo,1,0.85504
+DEMO-43,very high,78-87,H,1.012,Negativo,3.1,144.3,12.3,99999.0,75,Negativo,15,El escategrama sugiere la presencia de gram negativo y gram positivo.,1,0.925986
+DEMO-44,very high,>=90,M,1.014,250,828.6,7902.5,15.0,99999.0,500,Negativo,300,El escategrama sugiere la presencia de gram negativo y gram positivo.,1,0.931989
+DEMO-45,very high,58-67,M,1.015,Negativo,27.8,134.0,6.2,96937.2,75,Positivo,Negativo,El escategrama sugiere la presencia de gram negativo,1,0.965569
+DEMO-46,very high,68-77,M,1.006,20,16.2,1335.6,8.1,99999.0,500,Negativo,100,El escategrama sugiere la presencia de gram negativo y gram positivo.,1,0.949524
+DEMO-47,very high,78-87,M,1.015,50,11.5,22885.2,48.5,74102.6,500,Positivo,30,El escategrama sugiere la presencia de gram negativo y gram positivo.,1,0.934286
+DEMO-48,very high,88-97,M,1.025,50,63.7,29168.8,53.5,99999.0,500,Positivo,100,El escategrama sugiere la presencia de gram negativo y gram positivo.,1,0.943573
+DEMO-49,very high,58-67,H,1.021,50,34.8,980.1,4.5,11394.5,500,Positivo,30,El escategrama sugiere la presencia de gram negativo,1,0.943376
+DEMO-50,very high,78-87,H,1.014,250,2070.6,4983.4,4.1,23173.8,500,Negativo,30,El escategrama sugiere la presencia de gram negativo,1,0.942277

@@ -213,6 +213,18 @@ TEXT = {
         "en": "The model is for adults; requests below 18 years are rejected.",
         "es": "El modelo es para adultos; se rechazan las peticiones de menores de 18 años.",
     },
+    "bacteria_ceiling": {
+        "en": (
+            "The bacteria count is at the analyser's upper reporting limit, so the true "
+            "value is higher than the figure used. The request is scored on the reported "
+            "value, as it is in routine use."
+        ),
+        "es": (
+            "El recuento de bacterias está en el límite superior de medida del analizador, "
+            "por lo que el valor real es mayor que la cifra utilizada. La petición se "
+            "calcula con el valor informado, igual que en el uso rutinario."
+        ),
+    },
 
     # ── Bulk scoring ────────────────────────────────────────────────────
     "batch_heading": {"en": "Score a file", "es": "Calcular un archivo"},

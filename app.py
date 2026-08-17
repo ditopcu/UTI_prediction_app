@@ -27,12 +27,15 @@ st.set_page_config(
 st.markdown(
     """
 <style>
-  .block-container { padding: 0.75rem 1.5rem 2rem 1.5rem !important;
+  /* The generous bottom padding is load-bearing: the main area is its own
+     scroll container, and without it the last control sits flush against the
+     edge with nothing below it to scroll to. */
+  .block-container { padding: 1rem 1.5rem 4rem 1.5rem !important;
                      max-width: 1080px !important; margin: 0 auto !important; }
-  /* Streamlit's header is fixed by default and clips the first element, which
-     here is the regulatory notice. Returning it to normal flow keeps the notice
-     fully visible at the top of the page. */
-  header[data-testid="stHeader"] { height: 2rem !important; position: relative !important; }
+  /* Streamlit's header stays fixed, deliberately. Taking it out of fixed
+     positioning puts its height back into the flow while the main section is
+     still sized to the full viewport, which pushes the bottom of the page
+     below the window where it cannot be scrolled to. */
   h1 { font-size: 1.65rem !important; margin: 0.1rem 0 0.1rem 0 !important; }
   h2 { font-size: 1.2rem !important; }
   h3 { font-size: 1.02rem !important; }
@@ -70,11 +73,15 @@ if "lang" not in st.session_state:
     st.session_state.lang = DEFAULT_LANGUAGE
 
 with st.sidebar:
-    st.session_state.lang = st.selectbox(
-        t("language", st.session_state.lang),
+    # The label is bilingual rather than translated. A widget's label is an
+    # argument, so it is fixed before the widget can report the language just
+    # chosen; a translated label would therefore always show the previous
+    # language and correct itself only on the next interaction.
+    st.selectbox(
+        "Language / Idioma",
         options=list(LANGUAGES),
         format_func=lambda code: LANGUAGES[code],
-        index=list(LANGUAGES).index(st.session_state.lang),
+        key="lang",
     )
 
 lang = st.session_state.lang

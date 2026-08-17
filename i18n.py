@@ -27,7 +27,9 @@ TEXT = {
         "en": "Demonstration of the model deployed at Hospital Universitario San Juan de Alicante",
         "es": "Demostración del modelo implantado en el Hospital Universitario San Juan de Alicante",
     },
-    "language": {"en": "Language", "es": "Idioma"},
+    # Note: the language selector's own label is not here. It is hardcoded
+    # bilingually in the page, because a widget label is fixed before the widget
+    # can report the language the user just picked.
 
     # ── The non-dismissible notice ──────────────────────────────────────
     "notice_lead": {

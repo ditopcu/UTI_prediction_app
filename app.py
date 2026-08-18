@@ -61,7 +61,6 @@ st.markdown(
   .lis-comment { margin-top: 0.55rem; padding: 0.5rem 0.65rem; background: #FFFFFF;
                  border-left: 3px solid #5D6D7E; font-size: 0.85rem; color: #263238; }
   .lis-comment-en { color: #607D8B; font-style: italic; font-size: 0.8rem; margin-top: 0.3rem; }
-  .field-note { color: #78909C; font-size: 0.76rem; margin-top: -0.2rem; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -189,6 +188,38 @@ def select_input(field: str, label: str, options: list, labels: dict) -> str:
 # permits writing to a widget-bound key.
 demo = cohort_module.load_demo_cohort()
 
+
+def load_selected_case() -> None:
+    """Apply the picked example case to the form and score it.
+
+    This runs as a widget callback, which Streamlit executes before the script
+    body. That is what makes it legal to write the `in_*` keys here: the input
+    widgets bound to them have not been created yet on this run.
+
+    Choosing the empty option clears the case rather than leaving the previous
+    one loaded, so the selector always describes what the form holds.
+    """
+    chosen = st.session_state.get("demo_choice")
+    if demo is None or chosen is None:
+        st.session_state.pop("demo_patient", None)
+        st.session_state.pop("demo_outcome", None)
+        st.session_state["show_result"] = False
+        return
+
+    case = demo[demo["case_id"] == chosen].iloc[0]
+    loaded = cohort_module.case_to_patient(case)
+    loaded["EDAD"] = float(loaded["EDAD"])
+    for field, value in loaded.items():
+        st.session_state[f"in_{field}"] = value
+
+    # The stored culture belongs to this exact request. Keeping a copy lets the
+    # result panel withdraw the outcome as soon as a field is edited, instead of
+    # attributing a real culture to values the user has since changed.
+    st.session_state["demo_patient"] = dict(loaded, EDAD=int(loaded["EDAD"]))
+    st.session_state["demo_outcome"] = int(case["culture_positive"])
+    st.session_state["show_result"] = True
+
+
 with st.sidebar:
     st.divider()
     st.markdown(f"**{tr('demo_heading')}**")
@@ -197,28 +228,13 @@ with st.sidebar:
         st.caption(tr("demo_missing"))
     else:
         labels = cohort_module.case_labels(demo)
-        chosen = st.selectbox(
+        st.selectbox(
             tr("demo_select"),
             options=[None] + list(labels),
             format_func=lambda cid: tr("demo_none") if cid is None else labels[cid],
             key="demo_choice",
+            on_change=load_selected_case,
         )
-        if chosen is not None:
-            case = demo[demo["case_id"] == chosen].iloc[0]
-            if st.button(tr("demo_load"), use_container_width=True, key="demo_load_button"):
-                loaded = cohort_module.case_to_patient(case)
-                loaded["EDAD"] = float(loaded["EDAD"])
-                for field, value in loaded.items():
-                    st.session_state[f"in_{field}"] = value
-                # The stored culture belongs to this exact request. Keeping a
-                # copy lets the result panel withdraw the outcome as soon as a
-                # field is edited, instead of attributing a real culture to
-                # values the user has since changed.
-                st.session_state["demo_patient"] = dict(loaded, EDAD=int(loaded["EDAD"]))
-                st.session_state["demo_outcome"] = int(case["culture_positive"])
-                st.session_state["show_result"] = True
-                st.rerun()
-            st.caption(tr("demo_age_note"))
 
 with st.sidebar:
     st.divider()
@@ -280,8 +296,6 @@ with tab_calculator:
             number_input("EC", tr("field_EC"))
         select_input("BACT_INFO", tr("field_BACT_INFO"),
                      config.BACT_INFO_VALUES, BACT_INFO_LABELS)
-        st.markdown(f'<div class="field-note">{tr("no_units_note")}</div>',
-                    unsafe_allow_html=True)
 
         act_a, act_b = st.columns([1, 1])
         with act_a:

@@ -15,10 +15,9 @@ DEFAULT_LANGUAGE = "en"
 
 TEXT = {
     # ── Page furniture ──────────────────────────────────────────────────
-    "page_title": {
-        "en": "UTI risk calculator",
-        "es": "Calculadora de riesgo de ITU",
-    },
+    # The browser tab title is not here. st.set_page_config must be the first
+    # Streamlit call, before the chosen language is known, so it is set once in
+    # English rather than translated a moment too late.
     "app_title": {
         "en": "Urinalysis-only UTI risk calculator",
         "es": "Calculadora de riesgo de ITU basada solo en el análisis de orina",
@@ -121,38 +120,13 @@ TEXT = {
     "bact_info_mixed": {"en": "Gram negative and gram positive", "es": "Gram negativo y gram positivo"},
     "bact_info_none": {"en": "No gram information", "es": "Sin información GRAM"},
 
-    "no_units_note": {
-        "en": (
-            "Sediment counts are entered as the analyser reports them. Units are not "
-            "printed here because the source documentation does not state them."
-        ),
-        "es": (
-            "Los recuentos del sedimento se introducen tal como los informa el "
-            "analizador. No se indican unidades porque la documentación de origen "
-            "no las especifica."
-        ),
-    },
-
     # ── Demo cases ──────────────────────────────────────────────────────
     "demo_heading": {"en": "Example cases", "es": "Casos de ejemplo"},
     "demo_select": {"en": "Load an example case", "es": "Cargar un caso de ejemplo"},
     "demo_none": {"en": "None (enter values manually)", "es": "Ninguno (introducir valores manualmente)"},
-    "demo_load": {"en": "Load", "es": "Cargar"},
     "demo_missing": {
         "en": "The example cohort is not bundled with this deployment.",
         "es": "La cohorte de ejemplo no está incluida en esta instalación.",
-    },
-    "demo_age_note": {
-        "en": (
-            "The age shown is the midpoint of the case's 10-year band. Exact ages are "
-            "not published, and the model only distinguishes the 28-37 band, so the "
-            "probability is unaffected."
-        ),
-        "es": (
-            "La edad mostrada es el punto medio del intervalo de 10 años del caso. No "
-            "se publican edades exactas y el modelo solo distingue el intervalo 28-37, "
-            "por lo que la probabilidad no se ve afectada."
-        ),
     },
     "demo_outcome": {"en": "Culture result for this case", "es": "Resultado del cultivo de este caso"},
     "culture_positive": {"en": "Positive culture", "es": "Cultivo positivo"},

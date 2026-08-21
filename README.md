@@ -139,8 +139,9 @@ can see exactly which requests the live service would also refuse.
 
 Deployed on Streamlit Community Cloud at <https://cds-uti.streamlit.app/>, from this repository's
 `main` branch with `app.py` as the entry point. `.streamlit/config.toml` pins a light theme and
-disables usage telemetry. A push to `main` does not redeploy on its own; reboot the app from its
-Streamlit Cloud management page to pick up new commits.
+disables usage telemetry. Commits pushed to `main` are picked up automatically and appear in the
+live app within moments; a change to `requirements.txt` triggers a slower full redeploy. Rebooting
+from the app's management page is only needed if an update fails to appear.
 
 ---
 

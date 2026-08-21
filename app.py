@@ -27,10 +27,16 @@ st.set_page_config(
 st.markdown(
     """
 <style>
-  /* The generous bottom padding is load-bearing: the main area is its own
-     scroll container, and without it the last control sits flush against the
-     edge with nothing below it to scroll to. */
-  .block-container { padding: 1rem 1.5rem 4rem 1.5rem !important;
+  /* Only the sides and the bottom are set. The top padding is deliberately left
+     to Streamlit, because that is what clears its fixed header, and the header
+     is taller on Community Cloud than in local development. Overriding it put
+     the first element, the regulatory notice, underneath the toolbar.
+
+     The generous bottom padding is load-bearing for a different reason: the
+     main area is its own scroll container, and without it the last control sits
+     flush against the edge with nothing below it to scroll to. */
+  .block-container { padding-left: 1.5rem !important; padding-right: 1.5rem !important;
+                     padding-bottom: 4rem !important;
                      max-width: 1080px !important; margin: 0 auto !important; }
   /* Streamlit's header stays fixed, deliberately. Taking it out of fixed
      positioning puts its height back into the flow while the main section is
@@ -45,7 +51,11 @@ st.markdown(
      parent, and Streamlit gives every element a wrapper exactly its own height,
      so the wrapper is what gets pinned. */
   [data-testid="stElementContainer"]:has(.use-notice) {
-      position: sticky; top: 0; z-index: 999; background: #FFFFFF; padding-bottom: 0.2rem;
+      position: sticky;
+      /* Parked below the fixed header rather than at 0, which would slide the
+         notice under the toolbar as soon as the page scrolls. */
+      top: 3.75rem;
+      z-index: 999; background: #FFFFFF; padding-bottom: 0.2rem;
   }
   .use-notice { background: #FFF4E5; border: 1px solid #E8A33D; border-left: 5px solid #C77700;
                 border-radius: 5px; padding: 0.5rem 0.8rem; margin: 0 0 0.5rem 0;

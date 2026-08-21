@@ -4,6 +4,8 @@ A demonstration of the urinalysis-only machine-learning model that predicts urin
 positivity and is deployed in routine laboratory reporting at Hospital Universitario San Juan de
 Alicante.
 
+**Live application: <https://cds-uti.streamlit.app/>**
+
 > **Research and demonstration use only.** This is not a medical device and the output has no
 > diagnostic value. The same notice appears, non-dismissible, on every screen of the application.
 > The model was developed and validated in the emergency-department population of a single
@@ -135,8 +137,10 @@ can see exactly which requests the live service would also refuse.
 
 ## Deployment
 
-Streamlit Community Cloud, from this repository, with `app.py` as the entry point.
-`.streamlit/config.toml` pins a light theme and disables usage telemetry.
+Deployed on Streamlit Community Cloud at <https://cds-uti.streamlit.app/>, from this repository's
+`main` branch with `app.py` as the entry point. `.streamlit/config.toml` pins a light theme and
+disables usage telemetry. A push to `main` does not redeploy on its own; reboot the app from its
+Streamlit Cloud management page to pick up new commits.
 
 ---
 
